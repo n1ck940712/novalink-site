@@ -400,7 +400,7 @@ const content = {
 
 const t = content[language];
 const pageLang = language === 'bm' ? 'ms' : 'en';
-const whatsappLink = `https://wa.me/${siteConfig.phoneE164}?text=${encodeURIComponent(t.whatsappMessage)}`;
+const whatsappLink = `https://wa.me/${siteConfig.atomeWhatsappE164}?text=${encodeURIComponent(t.whatsappMessage)}`;
 
 const ctaPrimary =
   'inline-flex h-14 items-center justify-center gap-2.5 rounded-full bg-brand-500 px-7 text-base font-semibold text-slate-950 shadow-[0_12px_32px_-12px_rgba(245,141,61,0.8)] transition hover:bg-brand-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500';

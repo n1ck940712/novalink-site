@@ -13,6 +13,8 @@ export const siteConfig = {
   email: 'hello@novalink-technologies.com',
   phoneDisplay: '+6 012 808 1725',
   phoneE164: '60128081725',
+  // The WhatsApp number the Atome landing pages open. The rest of the site uses phoneE164.
+  atomeWhatsappE164: '60178807644',
   city: 'Kuala Lumpur, Malaysia',
   defaultOgImage: '/og-default.svg',
 };

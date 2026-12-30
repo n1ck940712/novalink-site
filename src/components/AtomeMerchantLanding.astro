@@ -2,7 +2,6 @@
 import AtomeLandingLayout from '../layouts/AtomeLandingLayout.astro';
 import { siteConfig } from '../config/site';
 
-const whatsappLink = `https://wa.me/${siteConfig.phoneE164}`;
 interface Props {
   language?: 'bm' | 'en';
   variant?: 'offer' | 'register';
@@ -526,6 +525,23 @@ const hero = variant === 'register' ? { ...t.hero, ...registerCopy[language].her
 const finalCta = variant === 'register' ? { ...t.finalCta, ...registerCopy[language].finalCta } : t.finalCta;
 const metaDescription =
   variant === 'register' ? registerCopy[language].metaDescription : t.metaDescription;
+
+// Same wording and reference style as the V2 and V3 pages. Replies depend on it, so change them together.
+const enquiry = {
+  bm: {
+    offer: 'Hi Novalink, saya nak tawarkan Atome di bisnes saya.',
+    register: 'Hi Novalink, saya nak daftar sebagai merchant Atome.',
+    blanks: 'Nama bisnes:\nJenis bisnes:\nLokasi:',
+  },
+  en: {
+    offer: "Hi Novalink, I'd like to offer Atome at my business.",
+    register: 'Hi Novalink, I want to register as an Atome merchant.',
+    blanks: 'Business name:\nBusiness type:\nLocation:',
+  },
+}[language];
+const ref = variant === 'register' ? 'ATOME-1' : 'ATOME-0';
+const whatsappMessage = `${enquiry[variant]}\n\n${enquiry.blanks}\n\n(Ref: ${ref})`;
+const whatsappLink = `https://wa.me/${siteConfig.atomeWhatsappE164}?text=${encodeURIComponent(whatsappMessage)}`;
 ---
 
 <AtomeLandingLayout
