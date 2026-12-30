@@ -1,7 +1,7 @@
 ---
 import AtomeLandingHeader from '../components/AtomeLandingHeader.astro';
 import AtomeLandingFooter from '../components/AtomeLandingFooter.astro';
-import { siteConfig } from '../config/site';
+import { atomeWhatsApp, siteConfig } from '../config/site';
 import '../styles/global.css';
 
 interface Props {
@@ -148,6 +148,32 @@ const alternateEn = new URL(`${basePath}/en`, siteConfig.siteUrl).toString();
       <slot />
     </main>
     <AtomeLandingFooter language={language} />
+    {
+      atomeWhatsApp.length > 1 && (
+        <script is:inline define:vars={{ numbers: atomeWhatsApp }}>
+          var key = 'nl-atome-wa';
+          var saved = null;
+          try {
+            saved = localStorage.getItem(key);
+          } catch (e) {}
+
+          var chosen =
+            numbers.find(function (n) {
+              return n.phoneE164 === saved;
+            }) || numbers[Math.floor(Math.random() * numbers.length)];
+          try {
+            localStorage.setItem(key, chosen.phoneE164);
+          } catch (e) {}
+
+          document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (link) {
+            link.href = link.href.replace(/wa\.me\/\d+/, 'wa.me/' + chosen.phoneE164);
+          });
+          document.querySelectorAll('[data-wa-display]').forEach(function (el) {
+            el.textContent = chosen.display;
+          });
+        </script>
+      )
+    }
     {
       languageCheck && (
         <script is:inline>

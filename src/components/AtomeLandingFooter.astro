@@ -1,5 +1,5 @@
 ---
-import { siteConfig } from '../config/site';
+import { atomeWhatsApp, siteConfig } from '../config/site';
 
 interface Props {
   language?: 'bm' | 'en';
@@ -53,11 +53,11 @@ const copy =
           </a>
           <a
             class="transition hover:text-slate-900"
-            href={`https://wa.me/${siteConfig.phoneE164}`}
+            href={`https://wa.me/${atomeWhatsApp[0].phoneE164}`}
             rel="noopener noreferrer"
             target="_blank"
           >
-            {copy.whatsappLabel}: {siteConfig.phoneDisplay}
+            {copy.whatsappLabel}: <span data-wa-display>{atomeWhatsApp[0].display}</span>
           </a>
         </div>
       </div>

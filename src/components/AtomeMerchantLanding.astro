@@ -1,8 +1,8 @@
 ---
 import AtomeLandingLayout from '../layouts/AtomeLandingLayout.astro';
-import { siteConfig } from '../config/site';
+import { atomeWhatsApp } from '../config/site';
 
-const whatsappLink = `https://wa.me/${siteConfig.phoneE164}`;
+const whatsappLink = `https://wa.me/${atomeWhatsApp[0].phoneE164}`;
 interface Props {
   language?: 'bm' | 'en';
   variant?: 'offer' | 'register';
