@@ -25,7 +25,6 @@ export const socialLinks = {
 // Add one line per number, with the country code, written the way it should appear in the footer.
 // With more than one, each visitor is randomly given a number and keeps it on later visits.
 const atomeWhatsAppNumbers = [
-  '+6 012 808 1725',
   '+6 011 6768 5658',
   '+6 017 880 7644',
   '+6 017 904 2441',
